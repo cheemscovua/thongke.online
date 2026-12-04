@@ -1,0 +1,2 @@
+'use strict';
+const {db,day}=require('../src/db'),{digest}=require('../src/operations');const date=process.argv[2]||day();const owner=db.prepare("SELECT * FROM users WHERE role='owner' AND active=1 ORDER BY id LIMIT 1").get();if(!owner){console.error('Chưa tạo tài khoản quản trị.');process.exit(1);}const result=digest(owner,date,date);console.log(result.summary);console.log(result.details.join('\n'));console.log('Thông tin chỉ để tham khảo, báo cáo chưa duyệt không tính hoàn thành.');

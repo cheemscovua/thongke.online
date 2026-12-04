@@ -1,0 +1,17 @@
+[Unit]
+Description=ThongKe Online Backup
+
+[Service]
+Type=oneshot
+User=thongke
+Group=thongke
+WorkingDirectory=/var/www/thongke.online
+Environment=NODE_ENV=production
+Environment=DATA_DIR=/var/lib/thongke-online
+EnvironmentFile=/etc/thongke-online.env
+ExecStart=/usr/bin/node /var/www/thongke.online/scripts/backup.js
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/thongke-online

@@ -1,0 +1,8 @@
+[Unit]
+Description=Create daily recurring tasks
+[Timer]
+OnCalendar=*-*-* 00:05:00 Asia/Ho_Chi_Minh
+Persistent=true
+Unit=thongke-tasks.service
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,3 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),{DatabaseSync}=require('node:sqlite'),cfg=require('../src/config');
+const input=process.argv[2]||'';const file=path.resolve(input);if(!input||!fs.existsSync(file)){console.error('Dung: npm run restore-check -- /duong/dan/thongke-backup.sqlite');process.exit(1);}const db=new DatabaseSync(file,{readOnly:true});const integrity=db.prepare('PRAGMA integrity_check').all();const good=integrity.length===1&&integrity[0].integrity_check==='ok';console.log('SQLite integrity_check:',JSON.stringify(integrity));for(const name of ['users','sites','tasks','reports','proofs'])console.log(name+':',db.prepare(`SELECT COUNT(*) n FROM ${name}`).get().n);db.close();if(!good)process.exitCode=1;

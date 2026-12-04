@@ -1,0 +1,6 @@
+{
+  "version": 10,
+  "name": "V10.0",
+  "releases": "1.0-10.0",
+  "note": "Chạy trực tiếp: npm i && npm start"
+}

@@ -1,0 +1,2 @@
+'use strict';
+const cfg=require('../src/config'),{db,file}=require('../src/db'),rel=require('../src/release');const x=db.prepare('PRAGMA integrity_check').get().integrity_check;console.log(JSON.stringify({app:'thongke.online',version:rel.version,port:cfg.port,db:file,dbCheck:x,users:db.prepare('SELECT COUNT(*) AS n FROM users').get().n,sites:db.prepare('SELECT COUNT(*) AS n FROM sites').get().n},null,2));if(x!=='ok')process.exitCode=1;

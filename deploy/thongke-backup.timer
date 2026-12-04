@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup thongke.online daily
+
+[Timer]
+OnCalendar=*-*-* 02:30:00 Asia/Ho_Chi_Minh
+Persistent=true
+Unit=thongke-backup.service
+
+[Install]
+WantedBy=timers.target

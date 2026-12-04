@@ -1,0 +1,4 @@
+Ứng dụng thongke.online V10.0
+Mỗi bản là mã nguồn độc lập; API và giao diện được giới hạn theo release.json.
+Chạy: npm i && npm start.
+Trước khi chạy cần tạo owner bằng npm run create-admin -- email password ten.

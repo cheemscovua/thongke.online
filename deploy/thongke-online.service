@@ -1,0 +1,28 @@
+[Unit]
+Description=ThongKe Online - Marketing Operations
+After=network.target
+
+[Service]
+Type=simple
+User=thongke
+Group=thongke
+WorkingDirectory=/var/www/thongke.online
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3126
+Environment=DATA_DIR=/var/lib/thongke-online
+EnvironmentFile=/etc/thongke-online.env
+ExecStart=/usr/bin/node /var/www/thongke.online/server.js
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/thongke-online
+CapabilityBoundingSet=
+LimitNOFILE=16384
+
+[Install]
+WantedBy=multi-user.target

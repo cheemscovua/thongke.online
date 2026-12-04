@@ -1,0 +1,20 @@
+{
+  "name": "thongke-online",
+  "version": "10.0.0",
+  "private": true,
+  "description": "Trung tam dieu hanh marketing he sinh thai co vua - khong Docker, khong build",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "backup": "node scripts/backup.js",
+    "restore-check": "node scripts/restore-check.js",
+    "generate-tasks": "node scripts/generate-tasks.js",
+    "daily-summary": "node scripts/daily-summary.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "health": "node scripts/check.js"
+  }
+}

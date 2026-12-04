@@ -1,0 +1,10 @@
+.env
+node_modules/
+storage/*
+!storage/backups/
+!storage/evidence/
+storage/backups/*
+!storage/backups/.gitkeep
+storage/evidence/*
+!storage/evidence/.gitkeep
+*.log
