@@ -20,6 +20,11 @@ CREATE INDEX IF NOT EXISTS ix_reports_user_date ON reports(user_id,work_date,sta
 CREATE INDEX IF NOT EXISTS ix_reports_site_date ON reports(site_id,work_date,status);
 CREATE INDEX IF NOT EXISTS ix_proofs_report ON proofs(report_id);
 CREATE INDEX IF NOT EXISTS ix_events_time ON source_events(received_at);
+CREATE INDEX IF NOT EXISTS ix_reports_task ON reports(task_id,status);
+CREATE INDEX IF NOT EXISTS ix_reports_created ON reports(created_at);
+CREATE INDEX IF NOT EXISTS ix_tasks_due ON tasks(due_date,id);
+CREATE INDEX IF NOT EXISTS ix_metrics_day ON metrics(day,id);
+CREATE INDEX IF NOT EXISTS ix_sessions_user ON sessions(user_id);
 `);
 const now=()=>new Date().toISOString();
 const day=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
